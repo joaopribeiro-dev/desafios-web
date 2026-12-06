@@ -9,14 +9,14 @@ try {
     }
 
     $progressFile = Join-Path $root "progress.json"
-    $homeFile = Join-Path $root "home.html"
+    $homeFile = Join-Path $root "index.html"
 
     if (-not (Test-Path $progressFile)) {
         throw "O arquivo progress.json não foi encontrado."
     }
 
     if (-not (Test-Path $homeFile)) {
-        throw "O arquivo home.html não foi encontrado."
+        throw "O arquivo index.html não foi encontrado."
     }
 
     # Lê os dados atuais.
@@ -43,7 +43,7 @@ try {
 $regex = [regex]::new($pattern)
 
 if (-not $regex.IsMatch($html)) {
-    throw "Não encontrei a estrutura esperada do progresso em home.html."
+    throw "Não encontrei a estrutura esperada do progresso em index.html."
 }
 
 $novoDia = [int]$data.diaAtual + 1
